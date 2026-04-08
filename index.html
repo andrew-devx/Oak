@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oak Medspa Brisbane | Skin Treatments, Injectables & Body Aesthetics</title>
+    <meta name="description" content="Oak Medspa Brisbane offers doctor-led skin treatments, cosmetic injectables, body sculpting, and personalised aesthetic consultations.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.oakhealthbodyaesthetics.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Oak Medspa Brisbane | Skin Treatments, Injectables & Body Aesthetics">
+    <meta property="og:description" content="Book a consultation for advanced facials, cosmetic injectables, and body contouring at Oak Medspa Brisbane.">
+    <meta property="og:url" content="https://www.oakhealthbodyaesthetics.com/">
+    <meta property="og:image" content="https://www.oakhealthbodyaesthetics.com/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Oak Medspa Brisbane | Skin Treatments, Injectables & Body Aesthetics">
+    <meta name="twitter:description" content="Doctor-led med spa treatments in Brisbane for skin rejuvenation, injectables, and body confidence.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&family=Noto+Serif:ital,wght@0,300;0,400;0,500;1,300&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#502619',
+                        secondary: '#835B51',
+                        tertiary: '#F5E3D9',
+                        neutral: '#502619',
+                        surface: '#FAFAFA', /* clean gallery white */
+                        white: '#FFFFFF'
+                    },
+                    fontFamily: {
+                        headline: ['"Noto Serif"', 'serif'],
+                        body: ['"Manrope"', 'sans-serif'],
+                        label: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    fontSize: {
+                        'hero': ['4rem', '1.1'],
+                        'hero-mobile': ['2.75rem', '1.1'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { 
+            background-color: #FAFAFA; 
+            color: #502619; 
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Essential Animations */
+        .fade-in {
+            animation: fadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* High-End Clinic Image Styling */
+        .clinic-img {
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .img-container {
+            overflow: hidden;
+            position: relative;
+        }
+        .img-container:hover .clinic-img {
+            transform: scale(1.04);
+        }
+
+        /* Minimal UI Inputs */
+        .minimal-input {
+            border: none;
+            border-bottom: 1px solid #d1c8c5;
+            background: transparent;
+            border-radius: 0;
+            padding: 12px 0;
+            transition: border-color 0.3s ease;
+        }
+        .minimal-input:focus {
+            outline: none;
+            border-bottom-color: #502619;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: #502619;
+            color: #FFF;
+            padding: 16px 36px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.75rem;
+            transition: background-color 0.4s ease;
+            font-weight: 500;
+        }
+        .btn-primary:hover {
+            background-color: #835B51;
+        }
+        .btn-outline {
+            display: inline-block;
+            border: 1px solid #502619;
+            color: #502619;
+            padding: 15px 36px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.75rem;
+            transition: all 0.4s ease;
+            font-weight: 500;
+        }
+        .btn-outline:hover {
+            background-color: #502619;
+            color: #FFF;
+        }
+
+        .testimonial-card {
+            border: 1px solid rgba(80, 38, 25, 0.12);
+            background: linear-gradient(160deg, #fffdfa 0%, #f8f4f1 100%);
+            padding: 2rem;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 40px rgba(80, 38, 25, 0.12);
+        }
+        .testimonial-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 999px;
+            object-fit: cover;
+            border: 2px solid #e8d9d1;
+        }
+        .quote-mark {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            font-family: "Noto Serif", serif;
+            font-size: 2.2rem;
+            color: rgba(80, 38, 25, 0.18);
+            line-height: 1;
+        }
+
+        .testimonials-marquee {
+            overflow: hidden;
+            position: relative;
+        }
+        .testimonials-track {
+            display: flex;
+            gap: 1.25rem;
+            width: max-content;
+            animation: testimonials-scroll 52s linear infinite;
+            padding: 0.25rem 0;
+        }
+        .testimonials-track:hover {
+            animation-play-state: paused;
+        }
+        .marquee-card {
+            width: min(360px, 84vw);
+            flex: 0 0 auto;
+        }
+        @keyframes testimonials-scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .signature-card {
+            background: transparent;
+            border: none;
+            padding: 1rem 1rem;
+            transition: none;
+            height: 100%;
+        }
+        .signature-card:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        .signature-icon-wrap {
+            width: 64px;
+            height: 64px;
+            border-radius: 999px;
+            margin: 0 auto 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            background: transparent;
+        }
+
+        .demo-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 10, 7, 0.62);
+            backdrop-filter: blur(2px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 1.2rem;
+        }
+        .demo-modal-backdrop.is-open {
+            display: flex;
+        }
+        .demo-modal-card {
+            width: min(700px, 96vw);
+            background: #fffdfa;
+            border: 1px solid rgba(80, 38, 25, 0.16);
+            box-shadow: 0 24px 58px rgba(0, 0, 0, 0.2);
+            padding: 1.6rem;
+        }
+        .demo-flow {
+            display: grid;
+            gap: 0.9rem;
+            margin-top: 1.1rem;
+        }
+        .demo-step {
+            border: 1px solid rgba(80, 38, 25, 0.14);
+            background: #ffffff;
+            padding: 0.85rem 0.95rem;
+        }
+        .demo-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #502619;
+            background: #f5e3d9;
+            border: 1px solid rgba(80, 38, 25, 0.2);
+            padding: 0.2rem 0.45rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .lead-fab {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 95;
+            background: #502619;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 18px;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-weight: 600;
+        }
+        .lead-fab:hover {
+            background: #835B51;
+        }
+        .lead-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 12, 9, 0.58);
+            backdrop-filter: blur(2px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 110;
+            padding: 1rem;
+        }
+        .lead-modal-backdrop.is-open {
+            display: flex;
+        }
+        .lead-modal-card {
+            width: min(560px, 95vw);
+            background: #fffdfa;
+            border: 1px solid rgba(80, 38, 25, 0.15);
+            padding: 1.25rem;
+        }
+        .lead-input {
+            width: 100%;
+            border: 1px solid rgba(80, 38, 25, 0.18);
+            background: #fff;
+            padding: 10px 12px;
+            color: #502619;
+            font-size: 0.95rem;
+        }
+        .lead-input:focus {
+            outline: none;
+            border-color: #835B51;
+        }
+        .lead-success {
+            display: none;
+            border: 1px solid rgba(80, 38, 25, 0.22);
+            background: #f5e3d9;
+            padding: 10px;
+            font-size: 0.85rem;
+            color: #502619;
+        }
+        .lead-success.show {
+            display: block;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(180deg, rgba(12, 8, 6, 0.66) 0%, rgba(12, 8, 6, 0.52) 45%, rgba(12, 8, 6, 0.66) 100%);
+        }
+        .hero-readable {
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 7px 22px rgba(0, 0, 0, 0.35);
+        }
+        .hero-cta-shadow {
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+        }
+    </style>
+</head>
+<body class="font-body">
+    
+    <!-- Minimal Premium Header -->
+    <header class="w-full bg-white border-b border-primary/5 fixed top-0 z-50">
+        <div class="max-w-[90rem] mx-auto px-6 h-24 flex items-center justify-between">
+            
+            <!-- Left Navigation (SEO / What we do) -->
+            <nav class="hidden lg:flex items-center gap-8 font-label text-[0.65rem] uppercase tracking-[0.15em] w-1/3">
+                
+                <!-- Face & Skin Dropdown -->
+                <div class="group relative h-24 flex items-center">
+                    <a href="#face" class="hover:text-secondary flex items-center gap-1 transition-all">Face &amp; Skin <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
+                    <div class="absolute top-[96px] left-0 w-64 bg-white border border-primary/5 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-10 border-t-2 border-t-secondary">
+                        <div class="py-2 flex flex-col">
+                            <a href="#" class="px-6 py-4 hover:bg-tertiary/20 text-primary/80 hover:text-primary transition-colors border-b border-primary/5">Facials &amp; Therapies</a>
+                            <a href="#" class="px-6 py-4 hover:bg-tertiary/20 text-primary/80 hover:text-primary transition-colors border-b border-primary/5">Cosmetic Injectables</a>
+                            <a href="#" class="px-6 py-4 hover:bg-tertiary/20 text-primary/80 hover:text-primary transition-colors">Face Harmonisation</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Body Dropdown -->
+                <div class="group relative h-24 flex items-center">
+                    <a href="#body" class="hover:text-secondary flex items-center gap-1 transition-all">Body <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
+                    <div class="absolute top-[96px] left-0 w-64 bg-white border border-primary/5 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-10 border-t-2 border-t-secondary">
+                        <div class="py-2 flex flex-col">
+                            <a href="#" class="px-6 py-4 hover:bg-tertiary/20 text-primary/80 hover:text-primary transition-colors border-b border-primary/5">Fat Reduction</a>
+                            <a href="#" class="px-6 py-4 hover:bg-tertiary/20 text-primary/80 hover:text-primary transition-colors">Body Sculpting</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wellness Dropdown -->
+                <div class="group relative h-24 flex items-center">
+                    <a href="#wellness" class="hover:text-secondary flex items-center gap-1 transition-all">Wellness <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
+                    <div class="absolute top-[96px] left-0 w-64 bg-white border border-primary/5 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-10 border-t-2 border-t-secondary">
+                        <div class="py-2 flex flex-col">
+                            <a href="#" class="px-6 py-4 hover:bg-tertiary/20 text-primary/80 hover:text-primary transition-colors border-b border-primary/5">IV Therapy &amp; Peptides</a>
+                            <a href="#" class="px-6 py-4 hover:bg-tertiary/20 text-primary/80 hover:text-primary transition-colors">Integrated Medicine</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Center Logo -->
+            <a href="#" class="flex-shrink-0 text-center w-1/3 flex justify-center items-center h-24">
+                <img
+                    src="logo.png"
+                    alt="Oak Medspa logo"
+                    class="h-14 w-auto object-contain"
+                >
+            </a>
+            
+            <!-- Right Navigation (Trust & Conversion) -->
+            <div class="w-1/3 flex justify-end items-center lg:gap-8 gap-4 font-label text-[0.65rem] uppercase tracking-[0.15em] h-24">
+                
+                <!-- Clinic Dropdown -->
+                <div class="hidden lg:flex group relative h-24 items-center">
+                    <a href="#about" class="hover:text-secondary flex items-center gap-1 transition-all">The Clinic <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
+                    <div class="absolute top-[96px] right-0 w-64 bg-white border border-primary/5 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-10 text-left border-t-2 border-t-secondary">
+                        <div class="py-2 flex flex-col">
+                            <a href="#" class="px-6 py-4 hover:bg-tertiary/20 text-primary/80 hover:text-primary transition-colors border-b border-primary/5">Our Doctor &amp; Team</a>
+                            <a href="#" class="px-6 py-4 hover:bg-tertiary/20 text-primary/80 hover:text-primary transition-colors">Clinical Results</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#journal" class="hidden lg:inline hover:text-secondary transition-all">Blogs</a>
+
+                <!-- Custom CTA -->
+                <a href="#book" data-demo-trigger="booking" class="hidden md:inline-block bg-primary text-white px-8 py-4 hover:bg-secondary transition-colors font-medium text-[0.70rem]">Book Consultation</a>
+                
+                <!-- Mobile Menu Button (shows on small screens) -->
+                <button
+                    id="mobile-menu-toggle"
+                    class="lg:hidden text-primary flex items-center justify-center p-2"
+                    type="button"
+                    aria-controls="mobile-menu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation menu"
+                >
+                    <svg id="mobile-menu-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    <svg id="mobile-menu-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobile-menu" class="hidden lg:hidden fixed top-24 inset-x-0 z-40 border-b border-primary/10 bg-white/95 backdrop-blur-sm" aria-hidden="true">
+        <nav class="px-6 py-5 flex flex-col gap-1 font-label uppercase tracking-[0.12em] text-[0.72rem] text-primary">
+            <a href="#treatments" class="py-3 border-b border-primary/10">Face &amp; Skin</a>
+            <a href="#treatments" class="py-3 border-b border-primary/10">Body</a>
+            <a href="#about" class="py-3 border-b border-primary/10">Wellness</a>
+            <a href="#about" class="py-3 border-b border-primary/10">The Clinic</a>
+            <a href="#journal" class="py-3 border-b border-primary/10">Blogs</a>
+            <a href="#book" data-demo-trigger="booking" class="mt-3 inline-block text-center bg-primary text-white px-6 py-3">Book Consultation</a>
+        </nav>
+    </div>
+
+    <!-- Benefit-Driven Hero (Integrated Video Background) -->
+    <section class="mt-24 w-full relative h-auto md:h-[40vh] min-h-[260px] md:min-h-[40vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <video
+                class="w-full h-full object-cover"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="https://assets.mixkit.co/videos/52148/52148-thumb-720-0.jpg"
+            >
+                <source src="https://assets.mixkit.co/videos/52148/52148-720.mp4" type="video/mp4">
+                <source src="https://assets.mixkit.co/videos/52148/52148-360.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="absolute inset-0 z-[1] hero-overlay"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-[56rem] mx-auto px-6 py-14 md:py-14 flex flex-col items-center text-center fade-in">
+            <span class="hero-readable font-label uppercase tracking-[0.16em] text-[0.62rem] md:text-[0.68rem] text-white/90 font-semibold mb-3 block">Trusted by 1,000+ Brisbane Clients</span>
+            <h1 class="hero-readable font-headline text-[1.95rem] sm:text-[2.3rem] md:text-[2.8rem] text-white font-medium mb-3 leading-[1.12]">
+                Doctor-Led Aesthetic <span class="italic text-white/90 block md:inline">Treatments in Brisbane</span>
+            </h1>
+            <p class="hero-readable max-w-3xl font-body text-[0.95rem] md:text-[1.05rem] font-light text-white/90 mb-6 leading-relaxed">
+                Discover personalised skin rejuvenation, cosmetic injectables, and body sculpting at Oak Medspa. We combine medical expertise with natural-looking results to help you look refreshed, balanced, and confident.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                <a href="#book" data-demo-trigger="booking" class="hero-cta-shadow inline-block w-full sm:w-auto text-center bg-primary text-white px-8 py-4 hover:bg-secondary transition-colors font-label uppercase tracking-[0.10em] text-[0.75rem] font-semibold">Book Free Consultation</a>
+                <a href="#treatments" class="hero-cta-shadow inline-block w-full sm:w-auto text-center border border-white/75 text-white px-8 py-4 hover:bg-white hover:text-primary transition-colors font-label uppercase tracking-[0.10em] text-[0.75rem] font-semibold">View Real Results</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Treatments Selection (Minimalist Grid) -->
+    <section id="treatments" class="py-32 bg-surface">
+        <div class="max-w-[90rem] mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between md:items-start gap-8 mb-16 fade-in">
+                <div class="max-w-3xl">
+                    <span class="font-label uppercase tracking-widest text-xs text-secondary mb-3 block">Popular Services</span>
+                    <h2 class="font-headline text-[2.25rem] md:text-[3.25rem] font-light text-primary leading-[1.08]">Brisbane Skin &amp; Wellness for Visible Results</h2>
+                </div>
+                <div class="md:mt-1 max-w-md">
+                    <p class="font-light text-primary/70 text-base leading-relaxed">Explore Oak Medspa Brisbane services across evidence-led skin treatments, medical aesthetics, body contouring, and integrated wellness in one doctor-led clinic.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
+                <!-- Facials -->
+                <a href="#" class="group block fade-in delay-100">
+                    <div class="img-container aspect-[3/4] mb-6">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" class="clinic-img w-full h-full object-cover" alt="Advanced facial and skin treatment in Brisbane">
+                    </div>
+                    <h3 class="font-headline text-[1.05rem] sm:text-[1.45rem] md:text-[2rem] leading-tight mb-1 group-hover:text-secondary transition-colors">Medical-Grade Skin</h3>
+                    <p class="font-label text-[0.66rem] sm:text-xs uppercase tracking-[0.11em] text-primary/50 group-hover:text-primary transition-colors">Evidence-Led Skin Renewal</p>
+                </a>
+
+                <!-- Injectables -->
+                <a href="#" class="group block fade-in delay-200">
+                    <div class="img-container aspect-[3/4] mb-6">
+                        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80" class="clinic-img w-full h-full object-cover" alt="Medical aesthetics and facial harmonisation consultation">
+                    </div>
+                    <h3 class="font-headline text-[1.05rem] sm:text-[1.45rem] md:text-[2rem] leading-tight mb-1 group-hover:text-secondary transition-colors">Medical Aesthetics</h3>
+                    <p class="font-label text-[0.66rem] sm:text-xs uppercase tracking-[0.11em] text-primary/50 group-hover:text-primary transition-colors">Natural-Looking Harmonisation</p>
+                </a>
+
+                <!-- Body Treatments -->
+                <a href="#" class="group block fade-in delay-300">
+                    <div class="img-container aspect-[3/4] mb-6">
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80" class="clinic-img w-full h-full object-cover" alt="Body contouring and sculpting treatment">
+                    </div>
+                    <h3 class="font-headline text-[1.05rem] sm:text-[1.45rem] md:text-[2rem] leading-tight mb-1 group-hover:text-secondary transition-colors">Body Contouring</h3>
+                    <p class="font-label text-[0.66rem] sm:text-xs uppercase tracking-[0.11em] text-primary/50 group-hover:text-primary transition-colors">Targeted Body Support</p>
+                </a>
+
+                <!-- Facial Harmonisation -->
+                <a href="#" class="group block fade-in delay-300">
+                    <div class="img-container aspect-[3/4] mb-6">
+                        <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80" class="clinic-img w-full h-full object-cover" alt="Integrated wellness and doctor-led longevity support">
+                    </div>
+                    <h3 class="font-headline text-[1.05rem] sm:text-[1.45rem] md:text-[2rem] leading-tight mb-1 group-hover:text-secondary transition-colors">Integrated Wellness</h3>
+                    <p class="font-label text-[0.66rem] sm:text-xs uppercase tracking-[0.11em] text-primary/50 group-hover:text-primary transition-colors">Doctor-Led Longevity Care</p>
+                </a>
+            </div>
+
+            <div class="mt-10 text-center">
+                <p class="font-light text-primary/65 text-sm max-w-3xl mx-auto">
+                    Prescription-based therapies and integrative protocols are only considered after individual medical assessment and where clinically appropriate.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clinic / Longevity Philosophy -->
+    <section id="about" class="py-32 bg-tertiary/40">
+        <div class="max-w-[80rem] mx-auto px-6 grid md:grid-cols-12 gap-16 items-center">
+            <div class="md:col-span-5 img-container aspect-[4/5] fade-in">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80" class="clinic-img w-full h-full object-cover" alt="Doctor Consultation">
+            </div>
+            
+            <div class="md:col-span-7 md:pl-10 fade-in delay-100">
+                <span class="font-label uppercase tracking-widest text-xs text-secondary mb-4 block">Why Choose Oak Medspa</span>
+                <h2 class="font-headline text-4xl md:text-5xl font-light mb-8 leading-tight">Medical Expertise for Natural-Looking Aesthetic Results</h2>
+                <div class="font-light text-primary/80 space-y-6 text-lg leading-relaxed mb-10">
+                    <p>
+                        At Oak Medspa Brisbane, every treatment plan starts with a detailed consultation. We assess your skin condition, facial balance, and goals to recommend evidence-based options tailored to you.
+                    </p>
+                    <p>
+                        Our doctor-led team focuses on subtle, restorative outcomes so you still look like yourself, only fresher, healthier, and more confident.
+                    </p>
+                </div>
+                <a href="#book" class="btn-primary">Meet Our Team</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-28 bg-[linear-gradient(180deg,#ffffff_0%,#f7f2ef_100%)]">
+        <div class="max-w-[90rem] mx-auto px-6">
+            <div class="text-center mb-12 fade-in">
+                <span class="font-label uppercase tracking-widest text-xs text-secondary mb-3 block">Client Feedback</span>
+                <h2 class="font-headline text-4xl md:text-5xl font-light mb-4">What Our Clients Say</h2>
+                <p class="max-w-2xl mx-auto font-light text-primary/70 mb-8">
+                    Real patient experiences from consultation to treatment outcomes at Oak Medspa Brisbane.
+                </p>
+                <a href="#about" class="btn-outline">Learn More</a>
+            </div>
+
+            <div class="testimonials-marquee">
+                <div class="testimonials-track">
+                    <article class="testimonial-card marquee-card">
+                        <span class="quote-mark">"</span>
+                        <div class="flex items-center gap-4 mb-5">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&q=80" alt="Portrait of Sarah M" class="testimonial-avatar">
+                            <div>
+                                <p class="font-headline text-xl text-primary leading-tight">Sarah M.</p>
+                                <p class="font-label text-[0.62rem] uppercase tracking-widest text-secondary">Skin Rejuvenation</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary text-sm mb-4 tracking-[0.15em]">★★★★★</p>
+                        <p class="font-light text-primary/80 leading-relaxed mb-2">"I felt listened to from day one. The team explained every option clearly and my skin looks healthier and more even than it has in years."</p>
+                    </article>
+
+                    <article class="testimonial-card marquee-card">
+                        <span class="quote-mark">"</span>
+                        <div class="flex items-center gap-4 mb-5">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=240&q=80" alt="Portrait of Emma T" class="testimonial-avatar">
+                            <div>
+                                <p class="font-headline text-xl text-primary leading-tight">Emma T.</p>
+                                <p class="font-label text-[0.62rem] uppercase tracking-widest text-secondary">Injectables</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary text-sm mb-4 tracking-[0.15em]">★★★★★</p>
+                        <p class="font-light text-primary/80 leading-relaxed mb-2">"My results are natural, never overdone. I still look like me, just fresher and more confident. The doctor-led approach made all the difference."</p>
+                    </article>
+
+                    <article class="testimonial-card marquee-card">
+                        <span class="quote-mark">"</span>
+                        <div class="flex items-center gap-4 mb-5">
+                            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=240&q=80" alt="Portrait of Jessica R" class="testimonial-avatar">
+                            <div>
+                                <p class="font-headline text-xl text-primary leading-tight">Jessica R.</p>
+                                <p class="font-label text-[0.62rem] uppercase tracking-widest text-secondary">Body Contouring</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary text-sm mb-4 tracking-[0.15em]">★★★★★</p>
+                        <p class="font-light text-primary/80 leading-relaxed mb-2">"From consultation through aftercare, everything felt premium and thoughtful. I appreciated how personalized the treatment plan was."</p>
+                    </article>
+
+                    <article class="testimonial-card marquee-card">
+                        <span class="quote-mark">"</span>
+                        <div class="flex items-center gap-4 mb-5">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=240&q=80" alt="Portrait of Olivia N" class="testimonial-avatar">
+                            <div>
+                                <p class="font-headline text-xl text-primary leading-tight">Olivia N.</p>
+                                <p class="font-label text-[0.62rem] uppercase tracking-widest text-secondary">Hydration Facials</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary text-sm mb-4 tracking-[0.15em]">★★★★★</p>
+                        <p class="font-light text-primary/80 leading-relaxed mb-2">"The clinic experience is calm and professional. My skin texture improved so much within weeks and my treatment plan felt truly tailored."</p>
+                    </article>
+
+                    <article class="testimonial-card marquee-card">
+                        <span class="quote-mark">"</span>
+                        <div class="flex items-center gap-4 mb-5">
+                            <img src="https://images.unsplash.com/photo-1546961329-78bef0414d7c?auto=format&fit=crop&w=240&q=80" alt="Portrait of Chloe P" class="testimonial-avatar">
+                            <div>
+                                <p class="font-headline text-xl text-primary leading-tight">Chloe P.</p>
+                                <p class="font-label text-[0.62rem] uppercase tracking-widest text-secondary">Face Harmonisation</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary text-sm mb-4 tracking-[0.15em]">★★★★★</p>
+                        <p class="font-light text-primary/80 leading-relaxed mb-2">"I wanted subtle changes and Oak delivered exactly that. Everything looked balanced and natural, and I felt informed at every step."</p>
+                    </article>
+
+                    <article class="testimonial-card marquee-card">
+                        <span class="quote-mark">"</span>
+                        <div class="flex items-center gap-4 mb-5">
+                            <img src="https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&w=240&q=80" alt="Portrait of Nina K" class="testimonial-avatar">
+                            <div>
+                                <p class="font-headline text-xl text-primary leading-tight">Nina K.</p>
+                                <p class="font-label text-[0.62rem] uppercase tracking-widest text-secondary">Body Sculpting</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary text-sm mb-4 tracking-[0.15em]">★★★★★</p>
+                        <p class="font-light text-primary/80 leading-relaxed mb-2">"Clear communication, realistic expectations, and excellent follow-up care. I felt supported throughout the full body contouring journey."</p>
+                    </article>
+
+                    <article class="testimonial-card marquee-card" aria-hidden="true">
+                        <span class="quote-mark">"</span>
+                        <div class="flex items-center gap-4 mb-5">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&q=80" alt="Portrait of Sarah M" class="testimonial-avatar">
+                            <div>
+                                <p class="font-headline text-xl text-primary leading-tight">Sarah M.</p>
+                                <p class="font-label text-[0.62rem] uppercase tracking-widest text-secondary">Skin Rejuvenation</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary text-sm mb-4 tracking-[0.15em]">★★★★★</p>
+                        <p class="font-light text-primary/80 leading-relaxed mb-2">"I felt listened to from day one. The team explained every option clearly and my skin looks healthier and more even than it has in years."</p>
+                    </article>
+
+                    <article class="testimonial-card marquee-card" aria-hidden="true">
+                        <span class="quote-mark">"</span>
+                        <div class="flex items-center gap-4 mb-5">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=240&q=80" alt="Portrait of Emma T" class="testimonial-avatar">
+                            <div>
+                                <p class="font-headline text-xl text-primary leading-tight">Emma T.</p>
+                                <p class="font-label text-[0.62rem] uppercase tracking-widest text-secondary">Injectables</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary text-sm mb-4 tracking-[0.15em]">★★★★★</p>
+                        <p class="font-light text-primary/80 leading-relaxed mb-2">"My results are natural, never overdone. I still look like me, just fresher and more confident. The doctor-led approach made all the difference."</p>
+                    </article>
+
+                    <article class="testimonial-card marquee-card" aria-hidden="true">
+                        <span class="quote-mark">"</span>
+                        <div class="flex items-center gap-4 mb-5">
+                            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=240&q=80" alt="Portrait of Jessica R" class="testimonial-avatar">
+                            <div>
+                                <p class="font-headline text-xl text-primary leading-tight">Jessica R.</p>
+                                <p class="font-label text-[0.62rem] uppercase tracking-widest text-secondary">Body Contouring</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary text-sm mb-4 tracking-[0.15em]">★★★★★</p>
+                        <p class="font-light text-primary/80 leading-relaxed mb-2">"From consultation through aftercare, everything felt premium and thoughtful. I appreciated how personalized the treatment plan was."</p>
+                    </article>
+
+                    <article class="testimonial-card marquee-card" aria-hidden="true">
+                        <span class="quote-mark">"</span>
+                        <div class="flex items-center gap-4 mb-5">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=240&q=80" alt="Portrait of Olivia N" class="testimonial-avatar">
+                            <div>
+                                <p class="font-headline text-xl text-primary leading-tight">Olivia N.</p>
+                                <p class="font-label text-[0.62rem] uppercase tracking-widest text-secondary">Hydration Facials</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary text-sm mb-4 tracking-[0.15em]">★★★★★</p>
+                        <p class="font-light text-primary/80 leading-relaxed mb-2">"The clinic experience is calm and professional. My skin texture improved so much within weeks and my treatment plan felt truly tailored."</p>
+                    </article>
+
+                    <article class="testimonial-card marquee-card" aria-hidden="true">
+                        <span class="quote-mark">"</span>
+                        <div class="flex items-center gap-4 mb-5">
+                            <img src="https://images.unsplash.com/photo-1546961329-78bef0414d7c?auto=format&fit=crop&w=240&q=80" alt="Portrait of Chloe P" class="testimonial-avatar">
+                            <div>
+                                <p class="font-headline text-xl text-primary leading-tight">Chloe P.</p>
+                                <p class="font-label text-[0.62rem] uppercase tracking-widest text-secondary">Face Harmonisation</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary text-sm mb-4 tracking-[0.15em]">★★★★★</p>
+                        <p class="font-light text-primary/80 leading-relaxed mb-2">"I wanted subtle changes and Oak delivered exactly that. Everything looked balanced and natural, and I felt informed at every step."</p>
+                    </article>
+
+                    <article class="testimonial-card marquee-card" aria-hidden="true">
+                        <span class="quote-mark">"</span>
+                        <div class="flex items-center gap-4 mb-5">
+                            <img src="https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&w=240&q=80" alt="Portrait of Nina K" class="testimonial-avatar">
+                            <div>
+                                <p class="font-headline text-xl text-primary leading-tight">Nina K.</p>
+                                <p class="font-label text-[0.62rem] uppercase tracking-widest text-secondary">Body Sculpting</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary text-sm mb-4 tracking-[0.15em]">★★★★★</p>
+                        <p class="font-light text-primary/80 leading-relaxed mb-2">"Clear communication, realistic expectations, and excellent follow-up care. I felt supported throughout the full body contouring journey."</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three-Column Highlight Section (Revamped Premium Style) -->
+    <section id="signature-experience" class="py-24 bg-[#e9e4e2]">
+        <div class="max-w-[90rem] mx-auto px-6">
+            <div class="text-center mb-14 fade-in">
+                <span class="font-label uppercase tracking-widest text-xs text-secondary mb-3 block">The Oak Difference</span>
+                <h2 class="font-headline text-4xl md:text-5xl font-light text-primary mb-4">A More Considered Aesthetic Experience</h2>
+                <p class="max-w-2xl mx-auto font-light text-primary/70">
+                    Every element of your journey is designed for comfort, precision, and natural-looking results.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+                <article class="signature-card fade-in">
+                    <div class="signature-icon-wrap">
+                        <svg class="w-12 h-12 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 100 100" aria-hidden="true">
+                            <path d="M51 14c6 16-2 22-9 28-8 7-12 14-12 23 0 14 11 24 23 24 14 0 26-11 26-25 0-8-4-16-11-22-6-6-13-12-17-28z" stroke-width="1.4"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-headline text-[1.9rem] leading-[1.15] font-light mb-4 text-primary">Personalized Skincare Solutions</h3>
+                    <p class="font-light text-primary/78 leading-relaxed max-w-[19rem] mx-auto">
+                        Our personalized skincare consultations are tailored to your profile, lifestyle, and goals, with treatment plans designed for sustainable, visible results.
+                    </p>
+                </article>
+
+                <article class="signature-card fade-in delay-100">
+                    <div class="signature-icon-wrap">
+                        <svg class="w-12 h-12 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 100 100" aria-hidden="true">
+                            <path d="M18 58c10-2 18-8 24-16 5-7 12-14 24-17M24 72c12 0 22-5 30-13 7-7 15-14 28-16M20 42c9 1 16 6 21 13" stroke-width="1.4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-headline text-[1.9rem] leading-[1.15] font-light mb-4 text-primary">Advanced Treatments for Visible Results</h3>
+                    <p class="font-light text-primary/78 leading-relaxed max-w-[19rem] mx-auto">
+                        Discover advanced skin therapies including RF, HIFU, mesotherapy, and hydration-focused protocols that support collagen health and a radiant complexion.
+                    </p>
+                </article>
+
+                <article class="signature-card fade-in delay-200">
+                    <div class="signature-icon-wrap">
+                        <svg class="w-12 h-12 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 100 100" aria-hidden="true">
+                            <circle cx="50" cy="50" r="30" stroke-width="1.4"/>
+                            <circle cx="50" cy="50" r="22" stroke-width="1.2"/>
+                            <circle cx="50" cy="50" r="14" stroke-width="1"/>
+                            <circle cx="50" cy="50" r="5" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-headline text-[1.9rem] leading-[1.15] font-light mb-4 text-primary">Relaxing Environment for Self-Care</h3>
+                    <p class="font-light text-primary/78 leading-relaxed max-w-[19rem] mx-auto">
+                        Enjoy a calm, welcoming clinic atmosphere designed for meaningful consultations and restorative self-care experiences with our dedicated team.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Journal (SEO Strategy) -->
+    <section id="journal" class="py-32 bg-white">
+        <div class="max-w-[90rem] mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <span class="font-label uppercase tracking-widest text-xs text-secondary mb-3 block">Educational Content</span>
+                <h2 class="font-headline text-4xl mb-4 font-light">Oak Medspa Skin and Aesthetics Blog</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 border-t border-primary/10 pt-16">
+                <!-- Post 1 -->
+                <article class="group fade-in">
+                    <span class="font-label text-[0.65rem] uppercase tracking-widest text-primary/40 block mb-3">Skin Health &mdash; Oct 12, 2026</span>
+                    <h3 class="font-headline text-2xl mb-4 group-hover:text-secondary transition-colors leading-snug">
+                        <a href="#">Cosmetic Treatments During Breastfeeding: Safety Guidance from Brisbane Clinicians</a>
+                    </h3>
+                    <p class="font-light text-primary/70 text-sm mb-6 line-clamp-3">
+                        Learn which aesthetic treatments may be suitable after pregnancy and breastfeeding, and how to safely plan your skin rejuvenation timeline.
+                    </p>
+                    <a href="#" class="font-label text-xs uppercase tracking-widest text-primary border-b border-primary pb-1 group-hover:border-secondary group-hover:text-secondary transition-all">Read Article</a>
+                </article>
+
+                <!-- Post 2 -->
+                <article class="group fade-in delay-100">
+                    <span class="font-label text-[0.65rem] uppercase tracking-widest text-primary/40 block mb-3">Science &mdash; Oct 05, 2026</span>
+                    <h3 class="font-headline text-2xl mb-4 group-hover:text-secondary transition-colors leading-snug">
+                        <a href="#">What Is Rejuran and How Does It Improve Skin Texture?</a>
+                    </h3>
+                    <p class="font-light text-primary/70 text-sm mb-6 line-clamp-3">
+                        Explore how polynucleotide-based skin treatments support collagen production, hydration, and smoother skin quality over time.
+                    </p>
+                    <a href="#" class="font-label text-xs uppercase tracking-widest text-primary border-b border-primary pb-1 group-hover:border-secondary group-hover:text-secondary transition-all">Read Article</a>
+                </article>
+
+                <!-- Post 3 -->
+                <article class="group fade-in delay-200">
+                    <span class="font-label text-[0.65rem] uppercase tracking-widest text-primary/40 block mb-3">Technology &mdash; Sep 28, 2026</span>
+                    <h3 class="font-headline text-2xl mb-4 group-hover:text-secondary transition-colors leading-snug">
+                        <a href="#">Body Sculpting in Brisbane: Non-Surgical Options Explained</a>
+                    </h3>
+                    <p class="font-light text-primary/70 text-sm mb-6 line-clamp-3">
+                        Compare modern body contouring approaches and understand who is suitable for non-surgical fat reduction and shaping treatments.
+                    </p>
+                    <a href="#" class="font-label text-xs uppercase tracking-widest text-primary border-b border-primary pb-1 group-hover:border-secondary group-hover:text-secondary transition-all">Read Article</a>
+                </article>
+            </div>
+
+            <div class="text-center mt-12 fade-in">
+                <a href="#" class="btn-outline">See More Blogs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Automated Social Feed / Reels Section -->
+    <section id="social-feed" class="py-24 bg-tertiary/20">
+        <div class="max-w-[90rem] mx-auto px-6">
+            <div class="text-center mb-14 fade-in">
+                <span class="font-label uppercase tracking-widest text-xs text-secondary mb-3 block">Live Social Proof</span>
+                <h2 class="font-headline text-4xl font-light mb-4">Latest Facebook Posts and Client Updates</h2>
+                <p class="max-w-2xl mx-auto font-light text-primary/70">
+                    This section can auto-display your latest Facebook Page content in WordPress using a feed plugin, so testimonials, before-and-after updates, and clinic news publish automatically.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <a href="#" class="img-container block aspect-square bg-white border border-primary/10">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=80" alt="Facebook post preview of skin treatment results" class="clinic-img w-full h-full object-cover">
+                </a>
+                <a href="#" class="img-container block aspect-square bg-white border border-primary/10">
+                    <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=700&q=80" alt="Facebook clinic update preview from Oak Medspa" class="clinic-img w-full h-full object-cover">
+                </a>
+                <a href="#" class="img-container block aspect-square bg-white border border-primary/10">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" alt="Behind-the-scenes Facebook content from aesthetic clinic" class="clinic-img w-full h-full object-cover">
+                </a>
+                <a href="#" class="img-container block aspect-square bg-white border border-primary/10">
+                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80" alt="Client transformation content shared on Facebook" class="clinic-img w-full h-full object-cover">
+                </a>
+            </div>
+
+            <div class="text-center mt-10">
+                <a href="#" class="btn-outline">Follow Oak Medspa on Facebook</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="py-24 bg-white">
+        <div class="max-w-[70rem] mx-auto px-6">
+            <div class="text-center mb-12 fade-in">
+                <span class="font-label uppercase tracking-widest text-xs text-secondary mb-3 block">Frequently Asked Questions</span>
+                <h2 class="font-headline text-4xl md:text-5xl font-light mb-4 text-primary">Treatment and Consultation FAQs</h2>
+                <p class="max-w-2xl mx-auto font-light text-primary/70">
+                    Find quick answers to common questions about consultations, treatment options, downtime, and your booking process.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <details class="border border-primary/10 bg-surface p-6 group" open>
+                    <summary class="cursor-pointer font-label uppercase tracking-widest text-[0.75rem] text-primary font-semibold">How do I know which treatment is right for me?</summary>
+                    <p class="mt-4 font-light text-primary/75 leading-relaxed">
+                        We start with a consultation to review your skin, goals, and treatment history. Our team then recommends a personalized plan based on your priorities and timeline.
+                    </p>
+                </details>
+
+                <details class="border border-primary/10 bg-surface p-6 group">
+                    <summary class="cursor-pointer font-label uppercase tracking-widest text-[0.75rem] text-primary font-semibold">Is there downtime after treatment?</summary>
+                    <p class="mt-4 font-light text-primary/75 leading-relaxed">
+                        Downtime depends on the service selected. Many treatments have minimal recovery time, and we will provide clear aftercare guidance before your booking.
+                    </p>
+                </details>
+
+                <details class="border border-primary/10 bg-surface p-6 group">
+                    <summary class="cursor-pointer font-label uppercase tracking-widest text-[0.75rem] text-primary font-semibold">Can I combine multiple treatments?</summary>
+                    <p class="mt-4 font-light text-primary/75 leading-relaxed">
+                        Yes. Combination plans are often used to improve overall results. Your treatment sequence is tailored based on suitability, skin condition, and desired outcome.
+                    </p>
+                </details>
+
+                <details class="border border-primary/10 bg-surface p-6 group">
+                    <summary class="cursor-pointer font-label uppercase tracking-widest text-[0.75rem] text-primary font-semibold">How do I book an appointment?</summary>
+                    <p class="mt-4 font-light text-primary/75 leading-relaxed">
+                        Submit the form below and our team will contact you. This mock layout will later connect to Fresha for direct appointment handling.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Local SEO + Contact -->
+    <section id="local-contact" class="py-24 bg-tertiary/30">
+        <div class="max-w-[90rem] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+            <div class="fade-in">
+                <span class="font-label uppercase tracking-widest text-xs text-secondary mb-3 block">Local SEO Contact Block</span>
+                <h2 class="font-headline text-4xl md:text-5xl font-light mb-8 text-primary">Visit Oak Medspa Brisbane</h2>
+
+                <div class="space-y-6 text-primary/80 font-light">
+                    <div>
+                        <h3 class="font-label uppercase tracking-widest text-[0.70rem] text-primary mb-2">Clinic Address</h3>
+                        <p>Level 2, Premium Medical Tower, Brisbane QLD 4000</p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-label uppercase tracking-widest text-[0.70rem] text-primary mb-2">Phone and Email</h3>
+                        <p>(07) 3000 0000</p>
+                        <p>hello@oakhealthbodyaesthetics.com</p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-label uppercase tracking-widest text-[0.70rem] text-primary mb-2">Opening Hours</h3>
+                        <p>Mon to Fri: 9:00 AM to 6:00 PM</p>
+                        <p>Saturday: 9:00 AM to 3:00 PM</p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-label uppercase tracking-widest text-[0.70rem] text-primary mb-2">Service Areas</h3>
+                        <p>Brisbane CBD, New Farm, Fortitude Valley, Teneriffe, Paddington, West End, and nearby suburbs.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fade-in delay-100 bg-white border border-primary/10 min-h-[320px] p-6 flex flex-col">
+                <h3 class="font-label uppercase tracking-widest text-[0.70rem] text-primary mb-4">Map Embed Placeholder</h3>
+                <div class="flex-1 border border-dashed border-primary/25 bg-surface flex items-center justify-center text-center px-6">
+                    <p class="font-light text-primary/60">
+                        Replace this block with a Google Map embed or Elementor map widget for local search trust.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Primary CTA Strip -->
+    <section id="cta-brisbane" class="py-16 bg-surface border-t border-primary/10 border-b border-primary/10">
+        <div class="max-w-[90rem] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div class="img-container aspect-[4/3] border border-primary/10">
+                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=80" alt="Brisbane medspa consultation and skincare planning" class="clinic-img w-full h-full object-cover">
+            </div>
+            <div>
+                <span class="font-label uppercase tracking-widest text-xs text-secondary mb-3 block">Book With Confidence</span>
+                <h2 class="font-headline text-4xl md:text-5xl font-light text-primary mb-4">Ready to Start Your Brisbane Medspa Treatment Plan?</h2>
+                <p class="font-light text-primary/75 max-w-3xl leading-relaxed">
+                    Book a consultation for medical-grade skin treatments, medical aesthetics, body contouring, or integrated wellness support with Oak Medspa Brisbane.
+                </p>
+                <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                    <a href="#book" data-demo-trigger="booking" class="btn-primary text-center">Book Consultation</a>
+                    <a href="#treatments" class="btn-outline text-center">View Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead Capture (Monday.com CRM Mock) -->
+    <section id="book" class="pt-24 pb-32 bg-primary text-white">
+        <div class="max-w-[70rem] mx-auto px-6 grid md:grid-cols-2 gap-20">
+            <div class="fade-in">
+                <h2 class="font-headline text-4xl md:text-5xl font-light mb-6 text-white">Book Your Brisbane Medspa Consultation</h2>
+                <p class="font-light text-white/70 mb-10 text-lg leading-relaxed">
+                    Ready to start your skin, injectable, or body treatment plan? Submit your enquiry and our team will contact you to arrange a personalised consultation.
+                </p>
+                
+                <div class="mt-auto space-y-6 border-t border-white/20 pt-10">
+                    <div>
+                        <h4 class="font-label text-xs uppercase tracking-widest text-tertiary mb-1">Fast Response</h4>
+                        <p class="font-light text-white/70 text-sm">Our team usually replies within one business day after enquiry submission.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-label text-xs uppercase tracking-widest text-tertiary mb-1">Clinic Address and Hours</h4>
+                        <p class="font-light text-white/70 text-sm">See the Local Contact section above for full location details, opening hours, and service areas.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="fade-in delay-100 bg-white/5 p-10 backdrop-blur-sm border border-white/10">
+                <form id="booking-form-demo" class="space-y-6">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex flex-col">
+                            <input type="text" class="minimal-input border-white/20 text-white placeholder-white/40 focus:border-tertiary" placeholder="First Name*" required>
+                        </div>
+                        <div class="flex flex-col">
+                            <input type="text" class="minimal-input border-white/20 text-white placeholder-white/40 focus:border-tertiary" placeholder="Last Name*" required>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col">
+                        <input type="email" class="minimal-input border-white/20 text-white placeholder-white/40 focus:border-tertiary" placeholder="Email Address*" required>
+                    </div>
+                    
+                    <div class="flex flex-col">
+                        <input type="tel" class="minimal-input border-white/20 text-white placeholder-white/40 focus:border-tertiary" placeholder="Phone Number">
+                    </div>
+                    
+                    <div class="flex flex-col">
+                        <!-- Custom Select styling to stay minimal -->
+                        <select class="minimal-input border-white/20 text-white/40 bg-transparent focus:border-tertiary appearance-none cursor-pointer">
+                            <option value="" disabled selected>Primary Interest</option>
+                            <option class="text-primary">Facials &amp; Skin</option>
+                            <option class="text-primary">Injectables</option>
+                            <option class="text-primary">Body Treatments</option>
+                            <option class="text-primary">Longevity Consult</option>
+                        </select>
+                    </div>
+
+                    <input type="hidden" name="monday_integration" value="enabled">
+
+                    <button type="submit" data-demo-trigger="booking" class="w-full bg-tertiary text-primary hover:bg-white hover:text-primary py-4 font-label text-xs uppercase tracking-widest font-semibold transition-colors mt-4">
+                        Request Appointment
+                    </button>
+                    <p class="text-[0.65rem] text-center text-white/40 mt-4 leading-tight">
+                        Your submitted details will jump straight into our Monday.com system so our patient coordinators can assist you immediately.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Footer -->
+    <footer class="bg-white pt-20 border-t border-primary/10">
+        <div class="max-w-[90rem] mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 pb-16">
+            <div class="md:col-span-4">
+                <a href="#" class="mb-6 inline-flex">
+                    <img src="logo.png" alt="Oak Medspa logo" class="h-14 w-auto object-contain">
+                </a>
+                <p class="font-light text-primary/60 text-sm max-w-xs leading-relaxed">
+                    Doctor-led skin, aesthetics, body contouring, and integrated wellness care designed for natural-looking, confidence-boosting results.
+                </p>
+            </div>
+            
+            <div class="md:col-span-2">
+                <h4 class="font-label uppercase tracking-widest text-xs mb-6 text-primary font-semibold">Services</h4>
+                <ul class="space-y-4 font-light text-primary/60 text-sm">
+                    <li><a href="#treatments" class="hover:text-secondary transition-colors">Medical-Grade Skin</a></li>
+                    <li><a href="#treatments" class="hover:text-secondary transition-colors">Medical Aesthetics</a></li>
+                    <li><a href="#treatments" class="hover:text-secondary transition-colors">Body Contouring</a></li>
+                    <li><a href="#treatments" class="hover:text-secondary transition-colors">Integrated Wellness</a></li>
+                </ul>
+            </div>
+            
+            <div class="md:col-span-2">
+                <h4 class="font-label uppercase tracking-widest text-xs mb-6 text-primary font-semibold">Explore</h4>
+                <ul class="space-y-4 font-light text-primary/60 text-sm">
+                    <li><a href="#about" class="hover:text-secondary transition-colors">Our Approach</a></li>
+                    <li><a href="#testimonials" class="hover:text-secondary transition-colors">Testimonials</a></li>
+                    <li><a href="#journal" class="hover:text-secondary transition-colors">Blogs</a></li>
+                    <li><a href="#faq" class="hover:text-secondary transition-colors">FAQs</a></li>
+                </ul>
+            </div>
+            
+            <div class="md:col-span-4 flex flex-col md:items-end">
+                <h4 class="font-label uppercase tracking-widest text-xs mb-6 text-primary font-semibold">Contact</h4>
+                <p class="font-light text-primary/60 text-sm md:text-right max-w-xs">24 Station Road, Samford Village, QLD 4520</p>
+                <p class="font-light text-primary/60 text-sm mt-2 md:text-right max-w-xs">0477 862 158</p>
+                <p class="font-light text-primary/60 text-sm mt-2 md:text-right max-w-xs">hello@oakhealthbodyaesthetics.com</p>
+                <a href="#book" data-demo-trigger="booking" class="mt-6 font-label text-xs uppercase tracking-widest border border-primary text-primary px-8 py-3 hover:bg-primary hover:text-white transition-colors">
+                    Book Consultation
+                </a>
+            </div>
+        </div>
+
+        <div class="border-t border-primary/5 py-8">
+            <div class="max-w-[90rem] mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-xs font-light text-primary/40">
+                <p>&copy; 2026 Oak Medspa. All rights reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-primary">Privacy Policy</a>
+                    <a href="#" class="hover:text-primary">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="lead-fab" class="lead-fab" type="button">Get Free Consult</button>
+
+    <!-- Lead Capture Modal -->
+    <div id="lead-modal" class="lead-modal-backdrop" aria-hidden="true">
+        <div class="lead-modal-card" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title">
+            <div class="flex items-start justify-between gap-4 mb-4">
+                <div>
+                    <p class="font-label uppercase tracking-widest text-[0.65rem] text-secondary">Quick Enquiry</p>
+                    <h3 id="lead-modal-title" class="font-headline text-3xl text-primary mt-1">Book Your Free Consultation</h3>
+                </div>
+                <button id="lead-modal-close" type="button" class="text-primary/70 hover:text-primary text-xl leading-none" aria-label="Close lead modal">x</button>
+            </div>
+
+            <p class="font-light text-primary/75 mb-4">
+                Share your details and our booking team will contact you. Enquiries are captured in Monday.com and appointments continue through Fresha.
+            </p>
+
+            <div id="lead-success" class="lead-success mb-4">Thank you. Your enquiry has been captured successfully.</div>
+
+            <form id="lead-capture-form" class="space-y-3">
+                <input class="lead-input" type="text" name="name" placeholder="Full Name*" required>
+                <input class="lead-input" type="email" name="email" placeholder="Email Address*" required>
+                <input class="lead-input" type="tel" name="phone" placeholder="Phone Number*" required>
+                <select class="lead-input" name="interest" required>
+                    <option value="" disabled selected>Primary Interest*</option>
+                    <option>Medical-Grade Skin</option>
+                    <option>Medical Aesthetics</option>
+                    <option>Body Contouring</option>
+                    <option>Integrated Wellness</option>
+                </select>
+                <button type="submit" class="w-full bg-primary text-white py-3 font-label text-xs uppercase tracking-widest font-semibold hover:bg-secondary transition-colors">Submit Enquiry</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Demo Modal: Lead Capture Flow -->
+    <div id="demo-modal" class="demo-modal-backdrop" aria-hidden="true">
+        <div class="demo-modal-card" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+            <div class="flex items-start justify-between gap-6">
+                <div>
+                    <p class="font-label uppercase tracking-widest text-[0.65rem] text-secondary">How Enquiries Will Be Handled</p>
+                    <h3 id="demo-modal-title" class="font-headline text-3xl text-primary mt-2">Simple Booking and Follow-Up Process</h3>
+                </div>
+                <button id="demo-modal-close" type="button" class="text-primary/70 hover:text-primary text-xl leading-none" aria-label="Close demo modal">x</button>
+            </div>
+
+            <p class="font-light text-primary/75 mt-4">
+                This shows how client enquiries will move from the website to your team so no lead gets missed.
+            </p>
+
+            <div class="demo-flow">
+                <div class="demo-step">
+                    <span class="demo-badge">Step 1</span>
+                    <p class="font-light text-primary/85">A visitor fills in the booking form with their details and treatment interest.</p>
+                </div>
+                <div class="demo-step">
+                    <span class="demo-badge">Step 2</span>
+                    <p class="font-light text-primary/85">The enquiry appears in Monday.com so your team can track it right away.</p>
+                </div>
+                <div class="demo-step">
+                    <span class="demo-badge">Step 3</span>
+                    <p class="font-light text-primary/85">Your front desk gets notified and follows up with the client quickly.</p>
+                </div>
+                <div class="demo-step">
+                    <span class="demo-badge">Step 4</span>
+                    <p class="font-light text-primary/85">Once booked in Fresha, appointment details are updated in Monday.com so your team can see the full client journey in one place.</p>
+                </div>
+            </div>
+
+            <p class="font-label text-[0.65rem] uppercase tracking-widest text-primary/50 mt-5">
+                Mock preview for presentation only
+            </p>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuOpenIcon = document.getElementById('mobile-menu-open-icon');
+            const mobileMenuCloseIcon = document.getElementById('mobile-menu-close-icon');
+            const mobileMenuLinks = document.querySelectorAll('#mobile-menu a');
+            const modal = document.getElementById('demo-modal');
+            const closeButton = document.getElementById('demo-modal-close');
+            const bookingForm = document.getElementById('booking-form-demo');
+            const triggerButtons = document.querySelectorAll('[data-demo-trigger="booking"]');
+            const leadModal = document.getElementById('lead-modal');
+            const leadModalClose = document.getElementById('lead-modal-close');
+            const leadFab = document.getElementById('lead-fab');
+            const leadCaptureForm = document.getElementById('lead-capture-form');
+            const leadSuccess = document.getElementById('lead-success');
+
+            function openModal() {
+                modal.classList.add('is-open');
+                modal.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeModal() {
+                modal.classList.remove('is-open');
+                modal.setAttribute('aria-hidden', 'true');
+            }
+
+            function openLeadModal() {
+                leadModal.classList.add('is-open');
+                leadModal.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeLeadModal() {
+                leadModal.classList.remove('is-open');
+                leadModal.setAttribute('aria-hidden', 'true');
+            }
+
+            function setMobileMenuState(isOpen) {
+                if (!mobileMenu || !mobileMenuToggle) {
+                    return;
+                }
+
+                mobileMenu.classList.toggle('hidden', !isOpen);
+                mobileMenu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+                mobileMenuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                document.body.classList.toggle('overflow-hidden', isOpen);
+
+                if (mobileMenuOpenIcon && mobileMenuCloseIcon) {
+                    mobileMenuOpenIcon.classList.toggle('hidden', isOpen);
+                    mobileMenuCloseIcon.classList.toggle('hidden', !isOpen);
+                }
+            }
+
+            function toggleMobileMenu() {
+                if (!mobileMenu || !mobileMenuToggle) {
+                    return;
+                }
+                const isOpen = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+                setMobileMenuState(!isOpen);
+            }
+
+            if (mobileMenuToggle) {
+                mobileMenuToggle.addEventListener('click', toggleMobileMenu);
+            }
+
+            mobileMenuLinks.forEach((link) => {
+                link.addEventListener('click', function () {
+                    setMobileMenuState(false);
+                });
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 1024) {
+                    setMobileMenuState(false);
+                }
+            });
+
+            triggerButtons.forEach((button) => {
+                button.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    openModal();
+                });
+            });
+
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    openModal();
+                });
+            }
+
+            if (closeButton) {
+                closeButton.addEventListener('click', closeModal);
+            }
+
+            if (leadFab) {
+                leadFab.addEventListener('click', function () {
+                    openLeadModal();
+                });
+            }
+
+            if (leadModalClose) {
+                leadModalClose.addEventListener('click', closeLeadModal);
+            }
+
+            if (leadCaptureForm) {
+                leadCaptureForm.addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    if (leadSuccess) {
+                        leadSuccess.classList.add('show');
+                    }
+                    leadCaptureForm.reset();
+                });
+            }
+
+            if (modal) {
+                modal.addEventListener('click', function (event) {
+                    if (event.target === modal) {
+                        closeModal();
+                    }
+                });
+            }
+
+            if (leadModal) {
+                leadModal.addEventListener('click', function (event) {
+                    if (event.target === leadModal) {
+                        closeLeadModal();
+                    }
+                });
+            }
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    setMobileMenuState(false);
+                    closeModal();
+                    closeLeadModal();
+                }
+            });
+
+            setTimeout(function () {
+                if (leadModal && !leadModal.classList.contains('is-open')) {
+                    openLeadModal();
+                }
+            }, 7000);
+        })();
+    </script>
+
+</body>
+</html>
